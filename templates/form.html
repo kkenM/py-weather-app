@@ -2,32 +2,97 @@
 <html>
 <head>
     <title>Weather Form</title>
+    <style>
+        <!-- hosting font for user -->
+        @font-face {
+            font-family: 'Satoshi';
+            src: url('/static/fonts/Satoshi-Variable.woff2') format('woff2');
+            font-weight: 100 900; /* supports all weights */
+            font-style: normal;
+        }
+
+        body {
+            font-family: Satoshi Variable, Arial, sans-serif;
+            margin: 0;
+            background: #E6D8D5;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .title {
+            font-family: Satoshi Variable, Arial, sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="submit"] {
+            background: #2563eb;
+            color:white;
+            border: none;
+            cursor: pointer;
+        }
+
+        input[type="sumbit"]:hover {
+            background: #1d4ed8;
+        }
+    </style>
 </head>
 
 <body>
 
-<h1>Weather Checker</h1>
+    <h1 class="title">Weather Checker</h1>
 
-<form action="/weather" method="POST">
+    <div class="container">
+        <div class="card">
 
-    <label>First Name:</label>
-    <input type="text" name="first_name"><br><br>
+            <form action="/weather" method="POST">
 
-    <label>Last Name:</label>
-    <input type="text" name="last_name"><br><br>
+                <label>First Name:</label>
+                <input type="text" name="first_name"><br><br>
 
-    <label>City:</label>
-    <input type="text" name="city"><br><br>
+                <label>Last Name:</label>
+                <input type="text" name="last_name"><br><br>
 
-    <label>State:</label>
-    <input type="text" name="state"><br><br>
+                <label>City:</label>
+                <input type="text" name="city"><br><br>
 
-    <label>Country:</label>
-    <input type="text" name="country"><br><br>
+                <label>State:</label>
+                <input type="text" name="state"><br><br>
 
-    <input type="submit" value="Check Weather">
+                <label>Country:</label>
+                <input type="text" name="country"><br><br>
 
-</form>
+                <input type="submit" value="Check Weather">
+
+            </form>
+
+        </div>
+    </div>
 
 </body>
 </html>

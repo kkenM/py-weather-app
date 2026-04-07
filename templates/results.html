@@ -2,14 +2,137 @@
 <html>
 <head>
     <title>Weather Result</title>
+
+    <style>
+        @font-face {
+            font-family: 'Satoshi';
+            src: url('/static/fonts/Satoshi-Variable.woff2') format('woff2');
+            font-weight: 100 900;
+            font-style: normal;
+        }
+
+        body {
+            font-family: Satoshi, Arial, sans-serif;
+            margin: 0;
+            background: #E6D8D5;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .title {
+            font-family: Satoshi, Arial, sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .weather-box {
+            background: #f5f7fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .error-box {
+            background: #ffe5e5;
+            color: #b00020;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
 
 <body>
 
-<h1>Welcome {{ first_name }} {{ last_name }}</h1>
+    <h1 class="title">Weather Results</h1>
 
-<h2>Location:</h2>
-<p>{{ city }}, {{ state }}, {{ country }}</p>
+    <div class="container">
+        <div class="card">
+
+            {% if error %}
+                <div class="error-box">
+                    <strong>Error:</strong> {{ error }}
+                </div>
+            {% else %}
+
+                <!-- User Info -->
+                <div class="section">
+                    <h2>Welcome {{ first_name }} {{ last_name }}</h2>
+                </div>
+
+                <!-- Location -->
+                <div class="section">
+                    <span class="label">Location:</span>
+                    <p>{{ city }}, {{ state }}, {{ country }}</p>
+                </div>
+
+                <!-- Weather Data -->
+                <div class="section">
+                    <span class="label">Current Weather:</span>
+
+                    <div class="weather-box">
+                        <p><strong>Temperature:</strong> {{ weather.temp_f }} °F / {{ weather.temp_c }} °C</p>
+                        <p><strong>Condition:</strong> {{ weather.condition }}</p>
+                        <p><strong>Humidity:</strong> {{ weather.humidity }}%</p>
+                        <p><strong>Wind:</strong> {{ weather.wind_mph }} mph / {{ weather.wind_kph }} kph</p>
+                        <p><strong>Precipitation:</strong> {{ weather.precip_in }} in / {{ weather.precip_mm }} mm</p>
+                        <p><strong>Feels Like:</strong> {{ weather.feelslike_f }} °F / {{ weather.feelslike_c }} °C</p>
+                    </div>
+                </div>
+
+                <!-- LLM Description Placeholder -->
+                <div class="section">
+                    <span class="label">Weather Insight:</span>
+                    <div class="weather-box">
+                        <p>{{ weather_description if weather_description else "Weather-based geography insight will appear here once the LLM portion is connected." }}</p>
+                    </div>
+                </div>
+
+            {% endif %}
+
+            <!-- Back Button -->
+            <a href="/" class="back-btn">Check Another Location</a>
+
+        </div>
+    </div>
 
 </body>
 </html>
